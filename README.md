@@ -333,7 +333,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 ## Author
 
-**Your Name**
+**Alwande Glen Gwala**
 - GitHub: [@AllyKat9](https://github.com/AllyKat9)
 - LinkedIn: ([https://www.linkedin.com/in/alwande-gwala-301a071b7/)
 
