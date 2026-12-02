@@ -3,11 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37906.3 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechMoveGLMS.API", "..\TechMoveGLMS.API.csproj", "{51A69A26-CB9C-5D39-0416-799DEC8D8986}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechMoveGLMS.API", "TechMoveGLMS.API.csproj", "{51A69A26-CB9C-5D39-0416-799DEC8D8986}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechMoveGLMS.Tests", "..\TechMoveGLMS.Tests.csproj", "{6700C6CA-9766-D9B9-C478-A1F28A73D5FB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechMoveGLMS.Tests", "TechMoveGLMS.Tests.csproj", "{6700C6CA-9766-D9B9-C478-A1F28A73D5FB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechMoveGLMS-Web", "..\TechMoveGLMS-Web.csproj", "{C2C35007-6086-8A73-DCD5-E8BBE7658D23}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechMoveGLMS-Web", "TechMoveGLMS-Web.csproj", "{C2C35007-6086-8A73-DCD5-E8BBE7658D23}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
