@@ -85,7 +85,6 @@ namespace TechMoveGLMS.API
                         "http://localhost:5213",      // MVC HTTP
                         "http://glms-web:8080"        // Docker Compose web service
                     )
-                        .AllowAnyOrigin()
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });
@@ -128,9 +127,28 @@ namespace TechMoveGLMS.API
                         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
                         ClockSkew = TimeSpan.FromMinutes(1)  // Default is 5 min; tighter is better
                     };
+
+                    options.Events = new JwtBearerEvents
+                    {
+                        OnAuthenticationFailed = context =>
+                        {
+                            Console.WriteLine($"JWT FAILED: {context.Exception.Message}");
+                            return Task.CompletedTask;
+                        },
+                        OnMessageReceived = context =>
+                        {
+                            var authHeader = context.Request.Headers["Authorization"].ToString();
+                            Console.WriteLine($"RECEIVED AUTH HEADER: {(string.IsNullOrEmpty(authHeader) ? "<EMPTY>" : authHeader.Substring(0, Math.Min(30, authHeader.Length)) + "...")}");
+                            return Task.CompletedTask;
+                        },
+                        OnTokenValidated = context =>
+                        {
+                            Console.WriteLine($"JWT VALIDATED for {context.Principal?.Identity?.Name}");
+                            return Task.CompletedTask;
+                        }
+                    };
                 });
 
-            builder.Services.AddAuthorization();
             builder.Services.AddAuthorization();
    
 

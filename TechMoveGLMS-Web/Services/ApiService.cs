@@ -25,11 +25,24 @@ namespace TechMoveGLMS_Web.Services
         public void SetAuthToken(string token)
         {
             _authToken = token;
+        }
+        private HttpRequestMessage CreateRequest(HttpMethod method, string endpoint)
+        {
+            var request = new HttpRequestMessage(method, endpoint);
+
+            var sessionToken = _httpContextAccessor.HttpContext?.Session?.GetString("AuthToken");
+            var token = !string.IsNullOrEmpty(_authToken) ? _authToken : sessionToken;
+
+            _logger.LogInformation("CreateRequest: _authToken is {HasAuth}, sessionToken is {HasSession}",
+                !string.IsNullOrEmpty(_authToken),
+                !string.IsNullOrEmpty(sessionToken));
+
             if (!string.IsNullOrEmpty(token))
             {
-                _httpClient.DefaultRequestHeaders.Authorization =
-                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+                // Using TryAddWithoutValidation to ensure the header is explicitly attached
+                request.Headers.TryAddWithoutValidation("Authorization", $"Bearer {token}");
             }
+            return request;
         }
 
         // Ensures a valid auth token is set by retrieving from session if available
@@ -54,7 +67,8 @@ namespace TechMoveGLMS_Web.Services
             await EnsureTokenAsync();
             try
             {
-                var response = await _httpClient.GetAsync(endpoint);
+                var request = CreateRequest(HttpMethod.Get, endpoint);
+                var response = await _httpClient.SendAsync(request);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -83,7 +97,9 @@ namespace TechMoveGLMS_Web.Services
             {
                 var json = JsonSerializer.Serialize(data);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
-                var response = await _httpClient.PostAsync(endpoint, content);
+                var request = CreateRequest(HttpMethod.Post, endpoint);
+                request.Content = content;
+                var response = await _httpClient.SendAsync(request);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -111,7 +127,9 @@ namespace TechMoveGLMS_Web.Services
             await EnsureTokenAsync();
             try
             {
-                var response = await _httpClient.PostAsync(endpoint, content);
+                var request = CreateRequest(HttpMethod.Post, endpoint);
+                request.Content = content;
+                var response = await _httpClient.SendAsync(request);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -141,7 +159,10 @@ namespace TechMoveGLMS_Web.Services
             {
                 var json = JsonSerializer.Serialize(data);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
-                var response = await _httpClient.PutAsync(endpoint, content);
+
+                var request = CreateRequest(HttpMethod.Put, endpoint);
+                request.Content = content;
+                var response = await _httpClient.SendAsync(request);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -161,6 +182,7 @@ namespace TechMoveGLMS_Web.Services
                 throw;
             }
         }
+
 
         // Performs a PATCH request with JSON data for partial updates at the specified endpoint
         public async Task<T> PatchAsync<T>(string endpoint, object data)
@@ -202,7 +224,8 @@ namespace TechMoveGLMS_Web.Services
             await EnsureTokenAsync();
             try
             {
-                var response = await _httpClient.GetAsync(endpoint);
+                var request = CreateRequest(HttpMethod.Get, endpoint);
+                var response = await _httpClient.SendAsync(request);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -225,7 +248,8 @@ namespace TechMoveGLMS_Web.Services
             await EnsureTokenAsync();
             try
             {
-                var response = await _httpClient.DeleteAsync(endpoint);
+                var request = CreateRequest(HttpMethod.Delete, endpoint);
+                var response = await _httpClient.SendAsync(request);
                 return response.IsSuccessStatusCode;
             }
             catch (Exception ex)
