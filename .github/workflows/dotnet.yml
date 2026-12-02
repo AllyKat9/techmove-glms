@@ -17,14 +17,20 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 9.0.x
+
+    - name: Find Solution File
+      run: |
+        SOLUTION_PATH=$(find . -name "*.sln" | head -n 1)
+        echo "Found solution at: $SOLUTION_PATH"
+        echo "SOLUTION_PATH=$SOLUTION_PATH" >> $GITHUB_ENV
         
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore "${{ env.SOLUTION_PATH }}"
       
     - name: Build
-      run: dotnet build --no-restore
+      run: dotnet build "${{ env.SOLUTION_PATH }}" --no-restore
       
     - name: Test
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test "${{ env.SOLUTION_PATH }}" --no-build --verbosity normal
       env:
         TEST_ADMIN_PASSWORD: "dummy-test-password"
