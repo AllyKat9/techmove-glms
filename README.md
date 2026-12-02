@@ -6,6 +6,7 @@ A full-stack logistics management system for tracking clients, contracts, and se
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-MVC%20%7C%20Web%20API-512BD4)
 ![Tests](https://img.shields.io/badge/tests-39%20passing-brightgreen)
 ![Docker](https://img.shields.io/badge/docker-compose-2496ED?logo=docker)
+![.NET Build and Test](https://github.com/AllyKat9/techmove-glms/actions/workflows/dotnet.yml/badge.svg)
 
 ---
 
@@ -79,6 +80,7 @@ The solution demonstrates:
 - `docker-compose` brings up SQL Server 2022, the API, and the Web app in one command
 - Healthchecks ensure the API waits for SQL Server before starting
 - `.env`-driven configuration for local Docker runs
+- CI/CD pipeline via GitHub Actions {automatically builds the solution and runs unit tests on every push.}
 
 ---
 
@@ -201,6 +203,8 @@ The suite contains **39 tests**:
 
 - **Unit tests** — currency conversion math, file-validation edge cases, service-request factory business rules (`Moq`-driven)
 - **Integration tests** — end-to-end HTTP tests against the API using `WebApplicationFactory`, covering auth, CRUD, filtering, and error paths
+  
+*Note: The GitHub Actions CI pipeline currently runs the Unit tests on every push. Integration tests require a SQL Server instance and are planned to be added to the pipeline via a Docker service container.*
 
 Integration tests authenticate against `/api/auth/login`. Set the demo password as an environment variable before running:
 
@@ -239,6 +243,7 @@ techmove-glms/
 ├── TechMoveGLMS.Tests/          # xUnit test suite
 │   ├── Tests/Unit/
 │   └── Tests/Integration/
+├── TechMoveGLMS.sln
 ├── docker-compose.yml
 ├── .env.example
 ├── .dockerignore
@@ -315,12 +320,13 @@ Neither belongs in source control. `dotnet user-secrets` writes outside the repo
 
 Ideas for extending this project:
 
+- [ ] Add a SQL Server service container to the GitHub Actions pipeline to run integration tests.
 - [ ] ASP.NET Identity with hashed passwords and DB-backed users (replacing the demo credential)
 - [ ] Refresh tokens for the JWT
 - [ ] Role-based access control (Admin vs. Viewer)
 - [ ] Pagination and server-side sorting on list endpoints
 - [ ] Global exception-handling middleware with ProblemDetails responses
-- [ ] CI pipeline (GitHub Actions) running `dotnet test` on every PR
+- [x] CI pipeline (GitHub Actions) running `dotnet test` on every PR
 - [ ] Deployment to Azure Container Apps
 
 ---
@@ -335,7 +341,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 **Alwande Glen Gwala**
 - GitHub: [@AllyKat9](https://github.com/AllyKat9)
-- LinkedIn: ([https://www.linkedin.com/in/alwande-gwala-301a071b7/)
+- LinkedIn: [Alwande Gwala](https://www.linkedin.com/in/alwande-gwala-301a071b7/)
 
 ---
 
