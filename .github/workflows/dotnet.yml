@@ -19,12 +19,12 @@ jobs:
         dotnet-version: 9.0.x
         
     - name: Restore dependencies
-      run: dotnet restore TechMoveGLMS.sln
+      run: dotnet restore techmove-glms/TechMoveGLMS.sln
       
     - name: Build
-      run: dotnet build **/*.csproj --no-restore
+      run: dotnet build techmove-glms/TechMoveGLMS.sln --no-restore
       
     - name: Test
-      run: dotnet test **/*.csproj --no-build --verbosity normal
+      run: dotnet test techmove-glms/TechMoveGLMS.sln --no-build --verbosity normal
       env:
         TEST_ADMIN_PASSWORD: "dummy-test-password"
